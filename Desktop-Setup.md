@@ -74,9 +74,8 @@ sudo pacman -Syu htop nvtop btop neofetch speedtest-cli
 ```
 
 ## Window Manager and Display Manager
-`Weston` is a Wayland compositor that `SDDM` uses by default.
 ```shell
-sudo pacman -Syu hyprland sddm weston && sudo systemctl enable sddm
+sudo pacman -Syu hyprland sddm && sudo systemctl enable sddm
 ```
 
 ### Scaling
@@ -90,12 +89,7 @@ For Electron applications either:
 
 ### Necessary Packages
 ```shell
-sudo pacman -Syu xdg-desktop-portal-hyprland xdg-desktop-portal-kde xdg-desktop-portal-gtk qt5-wayland qt6-wayland jq
-```
-
-Supposedly aids in screensharing:
-```shell
-paru -S xwaylandvideobridge-bin
+sudo pacman -Syu xdg-desktop-portal-hyprland xdg-desktop-portal-kde xdg-desktop-portal-gtk xwaylandvideobridge qt5-wayland qt6-wayland jq
 ```
 
 Install media and brightness controls.
