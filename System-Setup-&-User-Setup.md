@@ -65,7 +65,7 @@ EDITOR=vim visudo
 `mesa` is the DRI driver for 3D acceleration.  
 `vulkan-radeon` adds `Vulkan` support.  
 `libva-mesa-driver` adds `VA-API` accelerated video decoding.  
-`mesa-vdpai` adds `VDPAU` accelerated video decoding.
+`mesa-vdpau` adds `VDPAU` accelerated video decoding.
 ```shell
 pacman -Syu mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon libva-mesa-driver lib32-libva-mesa-driver mesa-vdpau lib32-mesa-vdpau
 ```
