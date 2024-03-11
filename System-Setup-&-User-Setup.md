@@ -56,7 +56,9 @@ passwd <user>
 
 Add user to sudoers, either through adding the user or uncommenting the
  wheel or sudo lines and then adding the user to the group.
-`EDITOR=vim visudo`
+```shell
+EDITOR=vim visudo
+```
 
 ## Graphics
 ### [AMD](https://wiki.archlinux.org/title/AMDGPU)
