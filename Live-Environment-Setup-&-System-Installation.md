@@ -1,5 +1,5 @@
-## Live Environment Setup
-### Connect Installation Medium to Internet
+# Live Environment Setup
+## Connect Installation Medium to Internet
 Connect to the Internet using the interactive `iwctl` command.
 ```shell
 iwctl
@@ -19,12 +19,12 @@ Check that the connection is up.
 ping archlinux.org
 ```
 
-### Update System Clock
+## Update System Clock
 ```shell
 timedatectl set-timezone "America/New_York"
 ```
 
-### Update Keyring
+## Update Keyring
 In case the ISO is out of date.
 ```shell
 pacman -Sy archlinux-keyring
@@ -32,8 +32,8 @@ pacman -Sy archlinux-keyring
 
 ---
 
-## Arch Linux System Installation
-### Disk Partitioning and Formatting
+# Arch Linux System Installation
+## Disk Partitioning and Formatting
 ```shell
 fdisk -l
 fdisk /dev/the_disk_to_be_partitioned
@@ -63,7 +63,7 @@ mount --mkdir /dev/efi_system_partition /mnt/boot
 swapon /dev/swap_partition
 ```
 
-### System Installation
+## System Installation
 Install Arch Linux.
 ```shell
 pacstrap -K /mnt base linux linux-firmware
@@ -79,18 +79,18 @@ Generate fstab based on mounted filesystems. Check that the fstab is correct!
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
-### Chroot
+## Chroot
 The next few sections depend on being chrooted into the mounted filesystem.
 ```shell
 arch-chroot /mnt
 ```
 
-#### System/CLI Applications
+### System/CLI Applications
 ```shell
 pacman -Syu sudo base-devel git pacman-contrib vim networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
 ```
 
-#### Configuration
+### Configuration
 Change configuration files, like `/etc/pacman.conf` to add the multilib repo, enable parallel downloads, etc.
 
 Set up time.
@@ -115,7 +115,7 @@ Create a password for root.
 passwd
 ```
 
-#### Bootloader Installation and Configuration
+### Bootloader Installation and Configuration
 Install the appropriate ucode package for the CPU.
 ```shell
 pacman -Syu amd-ucode
@@ -149,7 +149,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 NOTE: This will not capture Windows because arch-chroot does not allow direct access to disks. You will run this command once booted into the actual OS and the Windows boot device is mounted.
 
-#### Exit the Chroot and Boot Arch Linux
+### Exit the Chroot and Boot Arch Linux
 ```shell
 exit
 reboot
