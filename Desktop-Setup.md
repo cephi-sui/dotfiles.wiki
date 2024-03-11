@@ -32,7 +32,7 @@ sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
 ## Feature Overview
 |     |     |
 | --- | --- |
-| Compositor | Hyprland |
+| Compositor | [Hyprland](https://wiki.archlinux.org/title/Hyprland) |
 | Display Manager | SDDM |
 | Policy Kit | KDE |
 | Status Bar | Waybar |
