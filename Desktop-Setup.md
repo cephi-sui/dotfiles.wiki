@@ -33,15 +33,15 @@ sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
 |     |     |
 | --- | --- |
 | Compositor | [Hyprland](https://wiki.archlinux.org/title/Hyprland) |
-| Display Manager | SDDM |
-| Policy Kit | KDE |
-| Status Bar | Waybar |
-| Application Launcher & Menu | Fuzzel |
-| Notifications | SwayNotificationCenter |
-| ~Onscreen Display~ | ~SwayOSD~ |
-| Screenshot | Grimblast (using `grim`, `slurp`, `hyprpicker`) |
-| Wallpaper | swww (+ waypaper) |
-| Lockscreen | Swaylock |
+| Display Manager | [SDDM](https://wiki.archlinux.org/title/SDDM) |
+| Policy Kit | [KDE](https://wiki.archlinux.org/title/Polkit) |
+| Status Bar | [Waybar](https://archlinux.org/packages/extra/x86_64/waybar/) |
+| Application Launcher & Menu | [Fuzzel](https://archlinux.org/packages/extra/x86_64/fuzzel/) |
+| Notifications | [SwayNotificationCenter](https://aur.archlinux.org/packages/swaync) |
+| ~Onscreen Display~ | ~[SwayOSD](https://aur.archlinux.org/packages/swayosd-git)~ |
+| Screenshot | [Grimblast](https://github.com/hyprwm/contrib/tree/main/grimblast) (using `grim`, `slurp`, `hyprpicker`) |
+| Wallpaper | [swww](https://aur.archlinux.org/packages/swww) (+ [waypaper](https://aur.archlinux.org/packages/waypaper)) |
+| Lockscreen | [swaylock](https://archlinux.org/packages/extra/x86_64/swaylock/) |
 
 ## Basic Applications
 Browser
