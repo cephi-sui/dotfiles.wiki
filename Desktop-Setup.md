@@ -176,7 +176,7 @@ Bemoji has history built-in and sends the emoji list via dmenu.
 It also allows for easily adding new entries like kaomoji :D
 
 ```shell
-sudo pacman -Syu bemoji
+paru -S bemoji
 ```
 
 Bemoji is run with Fuzzel as its picker.
