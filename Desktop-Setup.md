@@ -112,7 +112,7 @@ paru -S hyprpicker
 
 Pull this repo [https://github.com/hyprwm/contrib/](https://github.com/hyprwm/contrib/tree/main) and run `make install`.
 ```shell
-git clone https://github.com/hyprwm/contrib.git && cd contrib/grimblast && make install
+cd ~/Downloads/git && git clone https://github.com/hyprwm/contrib.git && cd contrib/grimblast && sudo make install
 ``` 
 
 ## Policy Kit
