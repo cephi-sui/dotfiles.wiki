@@ -313,7 +313,7 @@ sudo cp /usr/lib/sddm/sddm.conf.d/default.conf /etc/sddm.conf
 
 #### Qt
 ```shell
-sudo pacman -Syu qt5ct kvantum
+sudo pacman -Syu qt6ct kvantum
 ```
 
 <https://github.com/catppuccin/Kvantum>
