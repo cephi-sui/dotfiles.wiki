@@ -41,7 +41,7 @@ sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
 | ~Onscreen Display~ | ~[SwayOSD](https://aur.archlinux.org/packages/swayosd-git)~ |
 | Screenshot | [Grimblast](https://github.com/hyprwm/contrib/tree/main/grimblast) (using `grim`, `slurp`, `hyprpicker`) |
 | Wallpaper | [swww](https://aur.archlinux.org/packages/swww) (+ [waypaper](https://aur.archlinux.org/packages/waypaper)) |
-| Lockscreen | [swaylock](https://archlinux.org/packages/extra/x86_64/swaylock/) |
+| Lockscreen | [Hyprlock](https://archlinux.org/packages/extra/x86_64/hyprlock/) |
 
 ## Basic Applications
 Browser
@@ -146,7 +146,7 @@ exec-once = iio-sensor-proxy & iio-hyprland
 
 ## Lockscreen
 ```shell
-sudo pacman -Syu swaylock
+sudo pacman -Syu hyprlock
 ```
 
 Swaylock can be run with the following command:
@@ -172,7 +172,7 @@ bindr = $mainMod, Super_L, exec, killall fuzzel || fuzzel
 See below.
 
 ### Emoji Selector
-Bemoji has history built-in and sends the emoji list via dmenu.  
+Bemoji has history built-in and sends the emoji list via dmenu. Requires `wtype` to type the emoji.  
 It also allows for easily adding new entries like kaomoji :D
 
 ```shell
@@ -181,7 +181,7 @@ paru -S bemoji
 
 Bemoji is run with Fuzzel as its picker.
 ```shell
-BEMOJI_PICKER_CMD="fuzzel -d" bemoji -t
+BEMOJI_PICKER_CMD="fuzzel -d" bemoji -tc
 ```
 
 > `~/.config/hypr/hyprland.conf` 
@@ -291,7 +291,7 @@ sudo cp /usr/lib/sddm/sddm.conf.d/default.conf /etc/sddm.conf
 ```
 
 > `/etc/sddm.conf` 
-  ```
+  ```ini
   [Theme]
   Current=sugar-candy
   ```
