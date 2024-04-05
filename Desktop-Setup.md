@@ -75,7 +75,7 @@ sudo pacman -Syu htop nvtop btop neofetch speedtest-cli
 
 ## Window Manager and Display Manager
 ```shell
-sudo pacman -Syu hyprland sddm && sudo systemctl enable sddm
+sudo pacman -Syu hyprland sddm wl-clipboard wtype && sudo systemctl enable sddm
 ```
 
 ### Scaling
