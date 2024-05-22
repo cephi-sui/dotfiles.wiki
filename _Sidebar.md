@@ -8,6 +8,6 @@
 
 ### 4. [Desktop Setup](https://github.com/cephi-sui/dotfiles/wiki/Desktop-Setup)
 
-### 5. [Aesthetics](https://github.com/cephi-sui/dotfiles/wiki/Aesthetics)
+### 5. [Customization](https://github.com/cephi-sui/dotfiles/wiki/Customization)
 
 ### 6. [Virtual Machine](https://github.com/cephi-sui/dotfiles/wiki/Virtual-Machine)
