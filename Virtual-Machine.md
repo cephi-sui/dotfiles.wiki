@@ -1,5 +1,5 @@
 ```shell
-sudo pacman -Syu qemu virt-manager virt-viewer
+sudo pacman -Syu qemu virt-manager virt-viewer dnsmasq
 ```
 
 ```shell
