@@ -87,7 +87,8 @@ arch-chroot /mnt
 
 ### System/CLI Applications
 ```shell
-pacman -Syu sudo base-devel git pacman-contrib vim networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
+pacman -Syu sudo git stow
+pacman -Syu base-devel pacman-contrib vim networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
 ```
 
 ### Configuration
