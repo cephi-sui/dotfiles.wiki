@@ -1,4 +1,4 @@
-# User Setup
+<!-- # User Setup -->
 Before starting this section, log in as a non-root user.
 
 ## AUR and mkinitcpio Setup
