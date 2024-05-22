@@ -49,16 +49,16 @@ sudo cp /usr/lib/sddm/sddm.conf.d/default.conf /etc/sddm.conf
 
 ### Qt
 ```shell
-sudo pacman -Syu qt6ct kvantum
+sudo pacman -Syu qt6ct kvantum kvantum-qt5
 ```
 
 <https://github.com/catppuccin/Kvantum>
 > `~/.config/hypr/hyprland.conf`
   ```
-  env = QT_QPA_PLATFORMTHEME,qt5ct
+  env = QT_QPA_PLATFORMTHEME,qt6ct
   ```
 
-Using qt5ct, set the style to Kvantum.  
+Using qt6ct, set the style to Kvantum.  
 Using Kvantum, set the theme to Catppuccin and enable transparency as necessary.  
 **NOTE**: Kvantum uses "reduction in opacity" rather than just "opacity", so if the desired opacity is 70%, use 30%.
 
