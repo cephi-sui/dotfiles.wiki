@@ -7,3 +7,5 @@
 ### 3. [User Setup](https://github.com/cephi-sui/dotfiles/wiki/User-Setup)
 
 ### 4. [Desktop Setup](https://github.com/cephi-sui/dotfiles/wiki/Desktop-Setup)
+
+### 5. [Aesthetics](https://github.com/cephi-sui/dotfiles/wiki/Aesthetics)
