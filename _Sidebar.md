@@ -1,4 +1,4 @@
-[Installation Steps](https://github.com/cephi-sui/dotfiles/wiki):
+# Installation Steps:
 
 1. [Live Environment Setup & System Installation](https://github.com/cephi-sui/dotfiles/wiki/Live-Environment-Setup-&-System-Installation)
 
