@@ -50,9 +50,9 @@ fdisk /dev/the_disk_to_be_partitioned
  and [Bcachefs](https://wiki.archlinux.org/title/Bcachefs)
  are CoW filesystems that support snapshotting, and may be desired instead.
 ```shell
-mkfs.fat -F 32 /dev/efi_system_partition -n grub
-mkswap /dev/swap_partition -L swap
-mkfs.ext4 /dev/root_partition -L arch_os
+mkfs.fat -F 32 /dev/efi_system_partition -n GRUB
+mkswap /dev/swap_partition -L SWAP
+mkfs.ext4 /dev/root_partition -L ARCH
 ```
 
 Mount the filesystems into the live environment to generate the fstab and
@@ -71,7 +71,7 @@ pacstrap -K /mnt base linux linux-firmware
 
 Copy systemd-networkd configuration files.
 ```shell
-cp /etc/systemd/network/* /mnt/etc/systemd/network/
+cp /etc/systemd/network/* /mnt/etc/systemd/network/.
 ```
 
 Generate fstab based on mounted filesystems. Check that the fstab is correct!
