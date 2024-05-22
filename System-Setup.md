@@ -1,4 +1,4 @@
-# Arch Linux System Setup
+# System Setup
 To dual boot Windows, mount the partition with the Windows bootloader and run this command again. It should have output stating that Windows was found.
 ```shell
 grub-mkconfig -o /boot/grub/grub.cfg
