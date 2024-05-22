@@ -1,4 +1,4 @@
-# Live Environment Setup
+<!-- # Live Environment Setup -->
 ## Connect Installation Medium to Internet
 Connect to the Internet using the interactive `iwctl` command.
 ```shell
@@ -32,7 +32,7 @@ pacman -Sy archlinux-keyring
 
 ---
 
-# Arch Linux System Installation
+<!-- # Arch Linux System Installation -->
 ## Disk Partitioning and Formatting
 ```shell
 fdisk -l
