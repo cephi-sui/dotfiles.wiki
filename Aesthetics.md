@@ -1,4 +1,4 @@
-# Aesthetics
+<!-- # Aesthetics -->
 ## Font
 FiraMono Nerd Font.  
 FiraMono Nerd Font Mono and FiraMono Nerd Font Propo are used as needed.  
