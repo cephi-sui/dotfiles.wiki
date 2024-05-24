@@ -1,4 +1,30 @@
 <!-- # System Setup -->
+## Primary User Configuration
+Configure the main user.
+```shell
+useradd -m <username>
+passwd <username>
+```
+
+Add user to sudoers, either through adding the user or uncommenting the
+ wheel/sudo group lines and then adding the user to the group.
+```shell
+visudo
+```
+
+## System and CLI Application Installation
+```shell
+pacman -Syu git stow
+git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
+cd !$install
+./install_cli.sh
+```
+
+## Networking
+```shell
+pacman -Syu ufw networkmanager
+```
+
 Enable the firewall before connecting to the Internet.
 ```shell
 ufw enable
@@ -21,30 +47,33 @@ nmcli d wifi list
 nmcli d wifi connect <network> password <password>
 ```
 
-Enable time synchronization
+## Time Synchronization
 ```shell
 systemctl enable --now systemd-timesyncd
 ```
 
-Enable SSD trimming to prolong the SSD lifespan.
+## SDD Trimming
 ```shell
 systemctl enable fstrim.timer
 ```
 
-Refresh mirrors on a weekly basis.
+## Reflector
+Refresh pacman mirrors on a weekly basis.
 ```shell
 pacman -Syu reflector && systemctl enable reflector.timer
 ```
 
-Install CPU frequency controls.
+## CPU Frequency Control
 ```shell
 pacman -Syu power-profiles-daemon python-gobject && sudo systemctl enable --now power-profiles-daemon
+powerprofilesctl
 ```
 
 ## Optional: Windows Dual-Boot
 ```shell
 pacman -Syu os-prober
-``` 
+```
+
 Edit `/etc/default/grub`.
 | /etc/default/grub |
 |:------------------|
@@ -64,9 +93,6 @@ grub-mkconfig -o /boot/grub/grub.cfg
 `mesa-vdpau` adds `VDPAU` accelerated video decoding.
 ```shell
 pacman -Syu mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon libva-mesa-driver lib32-libva-mesa-driver mesa-vdpau lib32-mesa-vdpau
-```
-
-```shell
 reboot
 ```
 
@@ -78,15 +104,15 @@ pacman -Syu nvidia nvidia-utils lib32-nvidia-utils nvidia-settings
 ```
 
 For Wayland compositors, set the `modeset` kernel module parameter in GRUB.
-```
-nvidia_drm.modeset=1
-```
+| /etc/default/grub |
+|:------------------|
+|GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia_drm.modeset=1" |
 
 ```shell
 reboot
 ```
 
-Make sure that nvidia drivers are in use
+Make sure that nvidia drivers are in use.
 ```shell
 lspci -k | grep -B 2 nvidia
 ```
@@ -97,8 +123,5 @@ lspci -k | grep -B 2 nvidia
 `intel-media-driver` adds `VA-API` accelerated video decoding.
 ```shell
 pacman -Syu mesa lib32-mesa vulkan-intel lib32-vulkan-intel intel-media-driver
-```
-
-```shell
 reboot
 ```
