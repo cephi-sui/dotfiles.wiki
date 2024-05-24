@@ -68,11 +68,6 @@ Pavucontrol (Audio Device Control)
 sudo pacman -Syu pavucontrol
 ```
 
-System Monitoring
-```shell
-sudo pacman -Syu htop nvtop btop neofetch speedtest-cli
-```
-
 ## Window Manager and Display Manager
 ```shell
 sudo pacman -Syu hyprland sddm wl-clipboard wtype && sudo systemctl enable sddm
