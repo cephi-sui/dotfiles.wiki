@@ -1,4 +1,4 @@
-# Desktop Environment Pre-Setup
+# Pre-Setup
 ## Audio
 PipeWire is a multimedia framework which supports all sound servers.
 ```shell
