@@ -15,8 +15,7 @@ rustup default stable
 AUR helpers are not recommended, but are nice to have.  
 `yay` is the most popular and known-to-work. But `paru` is written in Rust so...
 ```shell
-mkdir -p ~/Downloads/git
-cd !$
+cd ~/.files/git
 git clone https://aur.archlinux.org/paru.git && cd paru
 makepkg -si
 ```
