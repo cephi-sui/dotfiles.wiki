@@ -1,9 +1,4 @@
 <!-- # System Setup -->
-To dual boot Windows, mount the partition with the Windows bootloader and run this command again. It should have output stating that Windows was found.
-```shell
-grub-mkconfig -o /boot/grub/grub.cfg
-```
-
 Enable the firewall before connecting to the Internet.
 ```shell
 ufw enable
@@ -44,6 +39,21 @@ pacman -Syu reflector && systemctl enable reflector.timer
 Install CPU frequency controls.
 ```shell
 pacman -Syu power-profiles-daemon python-gobject && sudo systemctl enable --now power-profiles-daemon
+```
+
+## Optional: Windows Dual-Boot
+```shell
+pacman -Syu os-prober
+``` 
+Edit `/etc/default/grub`.
+| /etc/default/grub |
+|:------------------|
+|GRUB_DISABLE_OS_PROBER=false |
+
+Mount the partition containing the Windows bootloader and run this command.  
+ It should have output stating that Windows was found.
+```shell
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ## Graphics
