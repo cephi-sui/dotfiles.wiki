@@ -46,20 +46,6 @@ Install CPU frequency controls.
 pacman -Syu power-profiles-daemon python-gobject && sudo systemctl enable --now power-profiles-daemon
 ```
 
-Configure the main user.
-```shell
-useradd -m <user>
-```
-```shell
-passwd <user>
-```
-
-Add user to sudoers, either through adding the user or uncommenting the
- wheel or sudo lines and then adding the user to the group.
-```shell
-EDITOR=vim visudo
-```
-
 ## Graphics
 ### [AMD](https://wiki.archlinux.org/title/AMDGPU)
 `mesa` is the DRI driver for 3D acceleration.  
