@@ -8,7 +8,7 @@ Some speakers may require ALSA firmware extras, like `sof-firmware`.
 
 ## Bluetooth
 ```shell
-sudo pacman -Syu bluez bluez-utils && sudo systemctl enable --now bluetooth.service
+sudo pacman -Syu bluez bluez-utils && sudo systemctl enable --now bluetooth
 ```
 
 Install `blueman` for a GUI.
