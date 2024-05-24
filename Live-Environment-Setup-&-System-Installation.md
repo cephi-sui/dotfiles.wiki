@@ -103,7 +103,7 @@ swapon /mnt/swapfile
 ## System Installation
 Install Arch Linux.
 ```shell
-pacstrap -K /mnt base linux linux-firmware
+pacstrap -K /mnt base linux linux-firmware vim
 ```
 
 Copy systemd-networkd configuration files.
@@ -122,47 +122,74 @@ The next few sections depend on being chrooted into the mounted filesystem.
 arch-chroot /mnt
 ```
 
-### 
-
-### System and CLI Applications
-```shell
-pacman -Syu sudo vim git stow
-pacman -Syu base-devel pacman-contrib networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
-```
-
 ### Configuration
-Change configuration files, like `/etc/pacman.conf` to add the multilib repo, enable parallel downloads, etc.
+#### Pacman
+Edit `/etc/pacman.conf` with desired settings.
+| /etc/pacman.conf |
+|:-----------------|
+|ParallelDownloads = 5 |
+|[multilib] <br>Include = /etc/pacman.d/mirrorlist |
 
-Set up time.
+#### Time
 > `<Region>` and `<City>` are dependent on location.
 ```shell
 ln -sf /usr/share/zoneinfo/<Region>/<City> /etc/localtime
 hwclock --systohc
 ```
 
-Edit `/etc/locale.gen` and uncomment `en_US.UTF-8 UTF-8` and other desired locales  
-Then generate locales.
+#### Locale
+Edit `/etc/locale.gen` and uncomment `en_US.UTF-8 UTF-8` and other desired locales.
+| /etc/locale.gen |
+|:----------------|
+|en_US.UTF-8 UTF-8|
+
+Generate locales.
 ```shell
 locale-gen
 ```
 
-Create `/etc/locale.conf` with `LANG=en_US.UTF-8` in it.
+Create `/etc/locale.conf` with default locale.
+| /etc/locale.conf |
+|:-----------------|
+|LANG=en_US.UTF-8  |
 
 Create `/etc/hostname` with a desired hostname in it.
 
+#### Optional: LVM Configuration
+| /etc/mkinitcpio.conf |
+|:---------------------|
+|HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block **lvm2** filesystems fsck) |
+
+Installing the lvm2 userspace tools will automatically run `mkinitcpio -P`.
+```shell
+pacman -Syu lvm2
+```
+
+### Root User Configuration
 Create a password for root.
 ```shell
 passwd
 ```
 
-#### Optional: LVM Configuration
-| /etc/mkinitcpio.conf |
-|:---------------------|
-| HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block **lvm2** filesystems fsck) |
-
-Installing the lvm2 userspace tools will automatically run `mkinitcpio -P`.
+### Primary User Configuration
+Configure the main user.
 ```shell
-pacman -Syu lvm2
+useradd -m <username>
+passwd <username>
+```
+
+Add user to sudoers, either through adding the user or uncommenting the
+ wheel/sudo group lines and then adding the user to the group.
+```shell
+visudo
+```
+
+### System and CLI Application Installation
+```shell
+pacman -Syu sudo git stow
+git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
+cd !$install
+./install_cli.sh
 ```
 
 ### Bootloader Installation and Configuration
@@ -180,17 +207,10 @@ Install bootloader packages.
 pacman -Syu grub efibootmgr
 ```
 
-To dual-boot Windows, install `os-prober`.
-```shell
-pacman -Syu os-prober
-``` 
-
 Install bootloader.
 ```shell
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=arch
 ```
-
-To dual-boot Windows, edit `/etc/default/grub` to include `GRUB_DISABLE_OS_PROBER=false`
 
 Generate bootloader configuration.
 ```shell
