@@ -1,6 +1,6 @@
 <!-- # System Setup -->
 ## Primary User Configuration
-Configure the main user.
+Configure the primary user.
 ```shell
 useradd -m <username>
 passwd <username>
