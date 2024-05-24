@@ -35,7 +35,7 @@ EDITOR=vim visudo
 ```shell
 pacman -Syu git stow
 git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
-cd !$install
+cd !$/install
 ./install_cli.sh
 ```
 
