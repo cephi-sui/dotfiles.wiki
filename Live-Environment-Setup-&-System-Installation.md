@@ -197,8 +197,6 @@ Generate bootloader configuration.
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-NOTE: This will not capture Windows because arch-chroot does not allow direct access to disks. You will run this command once booted into the actual OS and the Windows boot device is mounted.
-
 ### Exit the Chroot and Boot Arch Linux
 ```shell
 exit
