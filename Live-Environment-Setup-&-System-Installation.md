@@ -103,7 +103,7 @@ swapon /mnt/swapfile
 ## System Installation
 Install Arch Linux.
 ```shell
-pacstrap -K /mnt base linux linux-firmware vim
+pacstrap -K /mnt base linux linux-firmware vim sudo
 ```
 
 Copy systemd-networkd configuration files.
@@ -169,27 +169,6 @@ pacman -Syu lvm2
 Create a password for root.
 ```shell
 passwd
-```
-
-### Primary User Configuration
-Configure the main user.
-```shell
-useradd -m <username>
-passwd <username>
-```
-
-Add user to sudoers, either through adding the user or uncommenting the
- wheel/sudo group lines and then adding the user to the group.
-```shell
-visudo
-```
-
-### System and CLI Application Installation
-```shell
-pacman -Syu sudo git stow
-git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
-cd !$install
-./install_cli.sh
 ```
 
 ### Bootloader Installation and Configuration
