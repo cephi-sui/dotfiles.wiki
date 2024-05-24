@@ -1,31 +1,5 @@
 <!-- # System Setup -->
-## Primary User Configuration
-Configure the primary user.
-```shell
-useradd -m <username>
-passwd <username>
-```
-
-Add user to sudoers, either through adding the user or uncommenting the
- wheel/sudo group lines and then adding the user to the group.
-```shell
-pacman -Syu sudo
-visudo
-```
-
-## System and CLI Application Installation
-```shell
-pacman -Syu git stow
-git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
-cd !$install
-./install_cli.sh
-```
-
 ## Networking
-```shell
-pacman -Syu ufw networkmanager
-```
-
 Enable the firewall before connecting to the Internet.
 ```shell
 ufw enable
@@ -46,6 +20,28 @@ If desired, connect to Wi-Fi.
 ```shell
 nmcli d wifi list
 nmcli d wifi connect <network> password <password>
+```
+
+## Primary User Configuration
+Configure the primary user.
+```shell
+useradd -m <username>
+passwd <username>
+```
+
+Add user to sudoers, either through adding the user or uncommenting the
+ wheel/sudo group lines and then adding the user to the group.
+```shell
+pacman -Syu sudo
+visudo
+```
+
+## System and CLI Application Installation
+```shell
+pacman -Syu git stow
+git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
+cd !$install
+./install_cli.sh
 ```
 
 ## Time Synchronization
