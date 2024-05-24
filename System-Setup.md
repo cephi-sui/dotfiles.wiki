@@ -55,9 +55,15 @@ Refresh pacman mirrors on a weekly basis.
 pacman -Syu reflector && systemctl enable reflector.timer
 ```
 
+Editor `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
+| /etc/xdg/reflector/reflector.conf |
+|:----------------------------------|
+|--country "United States" |
+|--sort rate               |
+
 ## CPU Frequency Control
 ```shell
-pacman -Syu power-profiles-daemon python-gobject && sudo systemctl enable --now power-profiles-daemon
+pacman -Syu power-profiles-daemon python-gobject && systemctl enable --now power-profiles-daemon
 powerprofilesctl
 ```
 
