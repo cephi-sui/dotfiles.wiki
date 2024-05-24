@@ -30,8 +30,6 @@ In case the ISO is out of date.
 pacman -Sy archlinux-keyring
 ```
 
----
-
 <!-- # Arch Linux System Installation -->
 ## Disk Setup
 ```shell
