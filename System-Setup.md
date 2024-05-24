@@ -34,7 +34,7 @@ EDITOR=vim visudo
 ## System and CLI Application Installation
 ```shell
 pacman -Syu git stow
-git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
+sudo -u <username> git clone https://github.com/cephi-sui/dotfiles /home/<username>/.files
 cd !$/install
 ./install_cli.sh
 ```
