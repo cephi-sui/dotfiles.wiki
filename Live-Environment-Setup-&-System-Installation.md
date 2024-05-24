@@ -74,6 +74,9 @@ lvcreate -C -L SIZE arch -n swap
 lvcreate -L SIZE arch -n os
 lvcreate -l 100%FREE arch -n home
 lvdisplay
+
+add lvm2 to mkinitcpio.conf
+pacman -S lvm2 (runs mkinitcpio -P)
 ```
 ---
 
