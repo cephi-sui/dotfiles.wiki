@@ -156,6 +156,7 @@ Create `/etc/locale.conf` with default locale.
 Create `/etc/hostname` with a desired hostname in it.
 
 #### Optional: LVM Configuration
+Add the lvm2 module to `/etc/mkinitcpio.conf`.
 | /etc/mkinitcpio.conf |
 |:---------------------|
 |HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block **lvm2** filesystems fsck) |
