@@ -152,6 +152,9 @@ Create `/etc/locale.conf` with default locale.
 |LANG=en_US.UTF-8  |
 
 Create `/etc/hostname` with a desired hostname in it.
+| /etc/hostname |
+|:--------------|
+|\<hostname\>     |
 
 #### Optional: LVM Configuration
 Add the lvm2 module to `/etc/mkinitcpio.conf`.
