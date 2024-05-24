@@ -1,13 +1,8 @@
 <!-- # System Setup -->
 ## Networking
-Enable the firewall before connecting to the Internet.
+Enable firewall and networking.
 ```shell
-ufw enable
-```
-
-Enable networking.
-```shell
-systemctl enable --now ufw NetworkManager systemd-networkd systemd-resolved
+systemctl enable --now firewalld NetworkManager systemd-networkd systemd-resolved
 ```
 
 Allow systemd-resolved to manage DNS resolution instead of NetworkManager.
