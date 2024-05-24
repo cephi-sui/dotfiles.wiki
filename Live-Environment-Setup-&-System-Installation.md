@@ -63,6 +63,20 @@ mount --mkdir /dev/efi_system_partition /mnt/boot
 swapon /dev/swap_partition
 ```
 
+---
+LVM stuffs
+```shell
+lvmdiskscan
+pvcreate <block_device>
+vgcreate arch <block_device>
+vgdisplay
+lvcreate -C -L SIZE arch -n swap
+lvcreate -L SIZE arch -n os
+lvcreate -l 100%FREE arch -n home
+lvdisplay
+```
+---
+
 ## System Installation
 Install Arch Linux.
 ```shell
@@ -87,8 +101,8 @@ arch-chroot /mnt
 
 ### System/CLI Applications
 ```shell
-pacman -Syu sudo git stow
-pacman -Syu base-devel pacman-contrib vim networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
+pacman -Syu sudo vim git stow
+pacman -Syu base-devel pacman-contrib networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
 ```
 
 ### Configuration
