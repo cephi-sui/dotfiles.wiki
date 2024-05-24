@@ -7,7 +7,7 @@ systemctl enable --now firewalld NetworkManager systemd-networkd systemd-resolve
 
 Allow systemd-resolved to manage DNS resolution instead of NetworkManager.
 ```shell
-sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 ```
 
 If desired, connect to Wi-Fi.
