@@ -28,7 +28,7 @@ Add user to sudoers, either through adding the user or uncommenting the
  wheel/sudo group lines and then adding the user to the group.
 ```shell
 pacman -Syu sudo
-visudo
+EDITOR=vim visudo
 ```
 
 ## System and CLI Application Installation
