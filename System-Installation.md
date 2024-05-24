@@ -101,7 +101,7 @@ swapon /mnt/swapfile
 ## System Installation
 Install Arch Linux.
 ```shell
-pacstrap -K /mnt base linux linux-firmware vim sudo
+pacstrap -K /mnt base linux linux-firmware vim
 ```
 
 Copy systemd-networkd configuration files.
