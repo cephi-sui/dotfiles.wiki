@@ -1,6 +1,6 @@
 # Installation Steps:
 
-### 1. [Live Environment Setup & System Installation](https://github.com/cephi-sui/dotfiles/wiki/Live-Environment-Setup-&-System-Installation)
+### 1. [System Installation](https://github.com/cephi-sui/dotfiles/wiki/System-Installation)
 
 ### 2. [System Setup](https://github.com/cephi-sui/dotfiles/wiki/System-Setup)
 
