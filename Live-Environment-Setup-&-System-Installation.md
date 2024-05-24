@@ -1,5 +1,5 @@
 <!-- # Live Environment Setup -->
-## Connect Installation Medium to Internet
+## Connect Installation Medium to the Internet
 Connect to the Internet using the interactive `iwctl` command.
 ```shell
 iwctl
@@ -33,52 +33,72 @@ pacman -Sy archlinux-keyring
 ---
 
 <!-- # Arch Linux System Installation -->
-## Disk Partitioning and Formatting
+## Disk Setup
 ```shell
 fdisk -l
-fdisk /dev/the_disk_to_be_partitioned
+fdisk </dev/the_disk_to_be_partitioned>
 ```
+### Disk Partitioning
 
+#### Option 1) Physical Partitions
 | Mount point | Partition | Partition Type | Size of Choice |
 |-------------|-----------|----------------|----------------|
-| /mnt/boot   | /dev/*efi_system_partition* | EFI system partition (type 1) | 1GB                     |
-| \[SWAP\]    | /dev/*swap_partition*       | Linux Swap (type 19)          | x1 or x.5 System RAM    |
-| /mnt        | /dev/*root_partition*       | Linux x86-64 root (type 23)   | Remainder of the device |
+| /mnt/boot   | /dev/*efi_system_partition* | EFI system partition (uefi, 1) | 1GiB                    |
+| /mnt        | /dev/*root_partition*       | Linux x86-64 root (23)         | At least 32GiB          |
+| /mnt/home   | /dev/*home_partition*       | Linux home (42)                | Remainder of the device |
 
-[ext4](https://wiki.archlinux.org/title/Ext4) is an old, but stable, filesystem.  
-[Btrfs](https://wiki.archlinux.org/title/Btrfs)
- and [Bcachefs](https://wiki.archlinux.org/title/Bcachefs)
- are CoW filesystems that support snapshotting, and may be desired instead.
+#### Option 2) Logical Partitions
+| Mount point | Partition | Partition Type | Size of Choice |
+|-------------|-----------|----------------|----------------|
+| /mnt/boot   | /dev/*efi_system_partition* | EFI system partition (uefi, 1) | 1GiB                    |
+|             | /dev/*lvm_partition*        | Linux LVM (lvm, 44)            | Remainder of the device |
+
+Create physical volume.
 ```shell
-mkfs.fat -F 32 /dev/efi_system_partition -n GRUB
-mkswap /dev/swap_partition -L SWAP
-mkfs.ext4 /dev/root_partition -L ARCH
+pvcreate </dev/lvm_partition>
+```
+
+Create volume group on physical volume.
+```shell
+vgcreate <vg_name> </dev/lvm_partition>
+```
+Create logical volumes in volume group.
+```shell
+lvcreate -L <root_size_in_GiB>G <vg_name> -n root
+lvcreate -l 100%FREE <vg_name> -n home
+```
+
+Check status.
+```shell
+lvmdiskscan
+pvdisplay
+vgdisplay
+lvdisplay
+```
+
+### Filesystem Formatting
+```shell
+mkfs.fat -F 32 </dev/efi_system_partition> -n GRUB
+mkfs.ext4 </dev/root_partition> -L ARCH
+mkfs.ext4 </dev/home_partition> -L HOME
 ```
 
 Mount the filesystems into the live environment to generate the fstab and
  install Arch Linux.
 ```shell
-mount /dev/root_partition /mnt
-mount --mkdir /dev/efi_system_partition /mnt/boot
-swapon /dev/swap_partition
+mount </dev/root_partition> /mnt
+mount --mkdir </dev/efi_system_partition> /mnt/boot
+mount --mkdir </dev/home_partition> /mnt/home
 ```
 
----
-LVM stuffs
+### Configure Swap File
 ```shell
-lvmdiskscan
-pvcreate <block_device>
-vgcreate arch <block_device>
-vgdisplay
-lvcreate -C -L SIZE arch -n swap
-lvcreate -L SIZE arch -n os
-lvcreate -l 100%FREE arch -n home
-lvdisplay
-
-add lvm2 to mkinitcpio.conf
-pacman -S lvm2 (runs mkinitcpio -P)
+mkswap --size <swap_size_in_GiB>G --file /mnt/swapfile
 ```
----
+
+```shell
+swapon /mnt/swapfile
+```
 
 ## System Installation
 Install Arch Linux.
@@ -91,7 +111,7 @@ Copy systemd-networkd configuration files.
 cp /etc/systemd/network/* /mnt/etc/systemd/network/.
 ```
 
-Generate fstab based on mounted filesystems. Check that the fstab is correct!
+Generate fstab based on mounted filesystems.
 ```shell
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
@@ -102,7 +122,9 @@ The next few sections depend on being chrooted into the mounted filesystem.
 arch-chroot /mnt
 ```
 
-### System/CLI Applications
+### 
+
+### System and CLI Applications
 ```shell
 pacman -Syu sudo vim git stow
 pacman -Syu base-devel pacman-contrib networkmanager ufw man-db man-pages texinfo wget curl w3m tmux unzip openssh
@@ -131,6 +153,16 @@ Create `/etc/hostname` with a desired hostname in it.
 Create a password for root.
 ```shell
 passwd
+```
+
+#### Optional: LVM Configuration
+| /etc/mkinitcpio.conf |
+|:---------------------|
+| HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block **lvm2** filesystems fsck) |
+
+Installing the lvm2 userspace tools will automatically run `mkinitcpio -P`.
+```shell
+pacman -Syu lvm2
 ```
 
 ### Bootloader Installation and Configuration
