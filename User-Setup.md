@@ -29,19 +29,12 @@ cd !$/install
 ## AUR and mkinitcpio Setup
 This section could go in the System Setup section, but `rustup` and `paru` install on a per-user basis.
 
-### Dev Tools
-`rustup` is needed for `paru`.
-```shell
-sudo pacman -Syu rustup
-rustup default stable
-```
-
 ### AUR Helper (paru)
 AUR helpers are not recommended, but are nice to have.  
 `yay` is the most popular and known-to-work. But `paru` is written in Rust so...
 ```shell
 cd ~/.files/git
-git clone https://aur.archlinux.org/paru.git && cd paru
+git clone https://aur.archlinux.org/paru-bin.git && cd paru-bin
 makepkg -si
 ```
 
