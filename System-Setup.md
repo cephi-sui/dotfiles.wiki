@@ -55,7 +55,7 @@ Refresh pacman mirrors on a weekly basis.
 pacman -Syu reflector && systemctl enable reflector.timer
 ```
 
-Editor `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
+Edit `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
 | /etc/xdg/reflector/reflector.conf |
 |:----------------------------------|
 |--country "United States" |
