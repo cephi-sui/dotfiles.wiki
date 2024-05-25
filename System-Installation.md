@@ -101,7 +101,7 @@ swapon /mnt/swapfile
 ## System Installation
 Install Arch Linux.
 ```shell
-pacstrap -K /mnt base linux linux-firmware vim firewalld networkmanager w3m
+pacstrap -K /mnt base linux linux-firmware vim firewalld networkmanager w3m tmux
 ```
 
 Copy systemd-networkd configuration files.
