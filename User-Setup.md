@@ -1,5 +1,30 @@
 <!-- # User Setup -->
+## Primary User Configuration
+Configure the primary user.
+```shell
+useradd -m <username>
+passwd <username>
+```
+
+Add user to sudoers, either through adding the user or uncommenting the
+ wheel/sudo group lines and then adding the user to the group.
+```shell
+pacman -Syu sudo
+EDITOR=vim visudo
+```
+
+---
+
 Before starting this section, log in as a non-root user.
+
+## System and CLI Application Installation
+```shell
+sudo pacman -Syu git stow
+git config --global init.defaultBranch main
+git clone https://github.com/cephi-sui/dotfiles ~/.files
+cd !$/install
+./install_cli.sh
+```
 
 ## AUR and mkinitcpio Setup
 This section could go in the System Setup section, but `rustup` and `paru` install on a per-user basis.
