@@ -17,12 +17,19 @@ EDITOR=vim visudo
 
 Before starting this section, log in as a non-root user.
 
-## System and CLI Application Installation
+## User Configuration
 ```shell
 sudo pacman -Syu git stow
 git config --global init.defaultBranch main
 git clone https://github.com/cephi-sui/dotfiles ~/.files
-cd !$/install
+cd !$
+mkdir ~/.config
+stow .
+```
+
+## System and CLI Application Installation
+```shell
+cd ~/.files/install
 ./install_cli.sh
 ```
 
