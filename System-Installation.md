@@ -125,8 +125,8 @@ arch-chroot /mnt
 Edit `/etc/pacman.conf` with desired settings.
 | /etc/pacman.conf |
 |:-----------------|
-|ParallelDownloads = 5 |
-|[multilib] <br>Include = /etc/pacman.d/mirrorlist |
+| `ParallelDownloads = 5` |
+| `[multilib]`<br>`Include = /etc/pacman.d/mirrorlist` |
 
 #### Time
 > `<Region>` and `<City>` are dependent on location.
@@ -139,7 +139,7 @@ hwclock --systohc
 Edit `/etc/locale.gen` and uncomment `en_US.UTF-8 UTF-8` and other desired locales.
 | /etc/locale.gen |
 |:----------------|
-|en_US.UTF-8 UTF-8|
+| `en_US.UTF-8 UTF-8` |
 
 Generate locales.
 ```shell
@@ -149,18 +149,18 @@ locale-gen
 Create `/etc/locale.conf` with default locale.
 | /etc/locale.conf |
 |:-----------------|
-|LANG=en_US.UTF-8  |
+| `LANG=en_US.UTF-8` |
 
 Create `/etc/hostname` with a desired hostname in it.
 | /etc/hostname |
 |:--------------|
-|\<hostname\>     |
+| `<hostname>` |
 
 #### Optional: LVM Configuration
 Add the lvm2 module to `/etc/mkinitcpio.conf`.
 | /etc/mkinitcpio.conf |
 |:---------------------|
-|HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block **lvm2** filesystems fsck) |
+| `HOOKS=(base udev autodetect microcode modconf kms keyboard keymap block lvm2 filesystems fsck)` |
 
 Installing the lvm2 userspace tools will automatically run `mkinitcpio -P`.
 ```shell
