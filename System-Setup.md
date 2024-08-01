@@ -36,8 +36,8 @@ pacman -Syu reflector && systemctl enable reflector.timer
 Edit `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
 | /etc/xdg/reflector/reflector.conf |
 |:----------------------------------|
-|--country "United States" |
-|--sort rate               |
+| `--country "United States"` |
+| `--sort rate`               |
 
 ## CPU Frequency Control
 ```shell
@@ -53,7 +53,7 @@ pacman -Syu os-prober
 Edit `/etc/default/grub`.
 | /etc/default/grub |
 |:------------------|
-|GRUB_DISABLE_OS_PROBER=false |
+| `GRUB_DISABLE_OS_PROBER=false` |
 
 Mount the partition containing the Windows bootloader and run this command.  
  It should have output stating that Windows was found.
@@ -82,7 +82,7 @@ pacman -Syu nvidia nvidia-utils lib32-nvidia-utils nvidia-settings
 For Wayland compositors, set the `modeset` kernel module parameter in GRUB.
 | /etc/default/grub |
 |:------------------|
-|GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia_drm.modeset=1" |
+| `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia_drm.modeset=1"` |
 
 ```shell
 reboot
