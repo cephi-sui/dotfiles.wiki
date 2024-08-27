@@ -249,10 +249,15 @@ bind = $mainMod, N, exec, swaync-client -t -sw
 
 ## Default Applications
 ```shell
-sudo pacman -Syu perl-file-mimeinfo
+sudo pacman -Syu xdg-utils
 ```
 
 Set default application for given filetype:
 ```shell
-mimeopen -d <filename>.<filetype>
+xdg-mime default <application>.desktop <filename>
+```
+
+Open a file using the default application:
+```shell
+xdg-open <filename>
 ```
