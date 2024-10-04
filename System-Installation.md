@@ -70,10 +70,12 @@ lvdisplay
 ```
 
 ### Filesystem Formatting
+By default, ext4 reserves 5% of the filesystem's blocks for root processes. <br>
+Only ~50GiB are required for this purpose, so `<reserved_block_%>` can be lowered to meet this target.
 ```shell
 mkfs.fat -F 32 </dev/efi_system_partition> -n GRUB
 mkfs.ext4 </dev/root_partition> -L ARCH
-mkfs.ext4 </dev/home_partition> -L HOME
+mkfs.ext4 -m <reserved_block_%> </dev/home_partition> -L HOME
 ```
 
 Mount the filesystems into the live environment to generate the fstab and
