@@ -128,7 +128,7 @@ Edit `/etc/pacman.conf` with desired settings.
 #### Time
 > `<Region>` and `<City>` are dependent on location.
 ```shell
-ln -sf /usr/share/zoneinfo/<Region>/<City> /etc/localtime
+ln -srf /usr/share/zoneinfo/<Region>/<City> /etc/localtime
 hwclock --systohc
 ```
 
