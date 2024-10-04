@@ -19,11 +19,6 @@ Check that the connection is up.
 ping archlinux.org
 ```
 
-## Update System Clock
-```shell
-timedatectl set-timezone "America/New_York"
-```
-
 ## Update Keyring
 In case the ISO is out of date.
 ```shell
