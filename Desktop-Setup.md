@@ -2,7 +2,7 @@
 ## Audio
 PipeWire is a multimedia framework which supports all sound servers.
 ```shell
-sudo pacman -Syu pipewire pipewire-audio pipewire-jack pipewire-pulse pipewire-alsa
+sudo pacman -Syu pipewire pipewire-audio pipewire-alsa pipewire-jack pipewire-pulse
 ```
 Some speakers may require ALSA firmware extras, like `sof-firmware`.
 
