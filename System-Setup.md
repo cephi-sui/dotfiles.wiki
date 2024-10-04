@@ -2,7 +2,7 @@
 ## Networking
 Enable firewall and networking.
 ```shell
-systemctl enable --now firewalld NetworkManager systemd-networkd systemd-resolved
+systemctl enable --now firewalld NetworkManager systemd-resolved
 ```
 
 Allow systemd-resolved to manage DNS resolution instead of NetworkManager.
