@@ -11,3 +11,5 @@
 ### 5. [Customization](https://github.com/cephi-sui/dotfiles/wiki/Customization)
 
 ### 6. [Virtual Machine](https://github.com/cephi-sui/dotfiles/wiki/Virtual-Machine)
+
+### 7. [System Maintenance](https://github.com/cephi-sui/dotfiles/wiki/System-Maintenance)
