@@ -103,11 +103,6 @@ pacstrap -K /mnt base linux linux-firmware linux-headers e2fsprogs vim firewalld
 
 > Optional: Install onboard audio firmware with `pacstrap -K sof-firmware`
 
-Copy systemd-networkd configuration files.
-```shell
-cp /etc/systemd/network/* /mnt/etc/systemd/network/.
-```
-
 Generate fstab based on mounted filesystems.
 ```shell
 genfstab -U /mnt >> /mnt/etc/fstab
