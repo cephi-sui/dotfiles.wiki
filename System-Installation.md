@@ -189,8 +189,6 @@ Modify bootloader configuration.
 |:--------------|
 | `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash nowatchdog"` |
 
-> Optional: Add the `amdgpu.vm_update_mode=3` kernel parameter for AMD Radeon 7000 series and higher.
-
 Generate bootloader configuration.
 ```shell
 grub-mkconfig -o /boot/grub/grub.cfg
