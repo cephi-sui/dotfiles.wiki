@@ -190,7 +190,7 @@ grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=arch
 Modify bootloader configuration.
 | /etc/default/grub |
 |:--------------|
-| GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash amdgpu.vm_update_mode=3 nowatchdog" |
+| `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash amdgpu.vm_update_mode=3 nowatchdog"` |
 
 Generate bootloader configuration.
 ```shell
