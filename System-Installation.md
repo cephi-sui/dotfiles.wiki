@@ -37,7 +37,7 @@ fdisk </dev/the_disk_to_be_partitioned>
 | Mount point | Partition | Partition Type | Size of Choice |
 |-------------|-----------|----------------|----------------|
 | /mnt/boot   | /dev/*efi_system_partition* | EFI system partition (uefi, 1) | 1GiB                    |
-| /mnt        | /dev/*root_partition*       | Linux x86-64 root (23)         | At least 32GiB          |
+| /mnt        | /dev/*root_partition*       | Linux x86-64 root (23)         | At least 128GiB         |
 | /mnt/home   | /dev/*home_partition*       | Linux home (42)                | Remainder of the device |
 
 #### Option 2) Logical Partitions
@@ -50,7 +50,6 @@ Create physical volume.
 ```shell
 pvcreate </dev/lvm_partition>
 ```
-
 Create volume group on physical volume.
 ```shell
 vgcreate <vg_name> </dev/lvm_partition>
@@ -60,7 +59,6 @@ Create logical volumes in volume group.
 lvcreate -L <root_size_in_GiB>G <vg_name> -n root
 lvcreate -l 100%FREE <vg_name> -n home
 ```
-
 Check status.
 ```shell
 lvmdiskscan
@@ -98,7 +96,12 @@ swapon /mnt/swapfile
 ## System Installation
 Install Arch Linux.
 ```shell
-pacstrap -K /mnt base linux linux-firmware linux-headers e2fsprogs vim firewalld networkmanager w3m tmux
+pacstrap -K /mnt base linux linux-firmware linux-headers
+```
+
+Install utilities.
+```shell
+pacstrap -K /mnt e2fsprogs firewalld networkmanager vim w3m tmux
 ```
 
 > Optional: Install onboard audio firmware with `pacstrap -K sof-firmware`
@@ -150,7 +153,7 @@ Create `/etc/hostname` with a desired hostname in it.
 |:--------------|
 | `<hostname>` |
 
-#### Optional: LVM Configuration
+#### Optional: LVM
 Add the lvm2 module to `/etc/mkinitcpio.conf`.
 | /etc/mkinitcpio.conf |
 |:---------------------|
@@ -161,7 +164,7 @@ Installing the lvm2 userspace tools will automatically run `mkinitcpio -P`.
 pacman -Syu lvm2
 ```
 
-### Root User Configuration
+#### Root User
 Create a password for root.
 ```shell
 passwd
@@ -193,7 +196,7 @@ Generate bootloader configuration.
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-### Exit Chroot and Boot Arch Linux
+## Exit Chroot and Boot Arch Linux
 ```shell
 exit
 reboot

@@ -17,20 +17,29 @@ EDITOR=vim visudo
 
 Before starting this section, log in as a non-root user.
 
+## Git Configuration
+```shell
+sudo pacman -Syu git
+git config --global init.defaultBranch main
+```
+
 ## User Configuration
 ```shell
-sudo pacman -Syu git stow
-git config --global init.defaultBranch main
+sudo pacman -Syu stow
 git clone https://github.com/cephi-sui/dotfiles ~/.files
 cd !$
 mkdir ~/.config
 stow .
 ```
 
-## System and CLI Application Installation
+## System/CLI Application Installation
 ```shell
 cd ~/.files/install
 ./install_cli.sh
+```
+
+```shell
+sudo pacman -Syu pacman-contrib base-devel man-db man-pages texinfo wget curl unzip openssh btop htop nvtop speedtest-cli
 ```
 
 ## AUR and mkinitcpio Setup
@@ -38,7 +47,7 @@ This section could go in the System Setup section, but `rustup` and `paru` insta
 
 ### AUR Helper (paru)
 AUR helpers are not recommended, but are nice to have.  
-`yay` is the most popular and known-to-work. But `paru` is written in Rust so...
+`yay` is the most popular and known-to-work. But `paru` is written in Rust.
 ```shell
 cd ~/.files/git
 git clone https://aur.archlinux.org/paru-bin.git && cd paru-bin
