@@ -169,13 +169,7 @@ passwd
 
 ### Bootloader Installation and Configuration
 Install the appropriate ucode package for the CPU.
-```shell
-pacman -Syu amd-ucode
-```
-**OR**
-```shell
-pacman -Syu intel-ucode
-```
+`pacman -Syu amd-ucode` **OR** `pacman -Syu intel-ucode`
 
 Install bootloader packages.
 ```shell
