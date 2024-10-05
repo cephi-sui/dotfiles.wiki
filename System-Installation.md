@@ -168,7 +168,7 @@ passwd
 ```
 
 ### Bootloader Installation and Configuration
-Install the appropriate ucode package for the CPU.
+Install the appropriate ucode package for the CPU. <br>
 `pacman -Syu amd-ucode` **OR** `pacman -Syu intel-ucode`
 
 Install bootloader packages.
@@ -184,14 +184,16 @@ grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=arch
 Modify bootloader configuration.
 | /etc/default/grub |
 |:--------------|
-| `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash amdgpu.vm_update_mode=3 nowatchdog"` |
+| `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash nowatchdog"` |
+
+> Optional: Add the `amdgpu.vm_update_mode=3` kernel parameter for AMD Radeon 7000 series and higher.
 
 Generate bootloader configuration.
 ```shell
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-### Exit the Chroot and Boot Arch Linux
+### Exit Chroot and Boot Arch Linux
 ```shell
 exit
 reboot
