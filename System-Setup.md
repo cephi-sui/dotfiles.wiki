@@ -78,8 +78,9 @@ reboot
 ```
 
 ### [NVIDIA](https://wiki.archlinux.org/title/NVIDIA)
-Set up the [NVIDIA mkinitcpio hook](https://wiki.archlinux.org/title/NVIDIA#pacman_hook) for pacman.
+Before you forget, set up the [NVIDIA mkinitcpio hook](https://wiki.archlinux.org/title/NVIDIA#pacman_hook) for pacman.
 
+Install NVIDIA drivers.
 ```shell
 pacman -Syu nvidia nvidia-utils lib32-nvidia-utils nvidia-settings
 ```
