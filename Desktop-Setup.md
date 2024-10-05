@@ -11,11 +11,6 @@ Some speakers may require ALSA firmware extras, like `sof-firmware`.
 sudo pacman -Syu bluez bluez-utils && sudo systemctl enable --now bluetooth
 ```
 
-Install `blueman` for a GUI.
-```shell
-sudo pacman -Syu blueman
-```
-
 ## Basic and Graphical Fonts
 ```shell
 sudo pacman -Syu gnu-free-fonts noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra nerd-fonts
