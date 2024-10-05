@@ -22,6 +22,11 @@ nmcli d wifi connect <network> password <password>
 systemctl enable --now systemd-timesyncd
 ```
 
+## Out-Of-Memory Daemon
+```shell
+systemctl enable --now systemd-oomd
+```
+
 ## SDD Trimming
 ```shell
 systemctl enable fstrim.timer
