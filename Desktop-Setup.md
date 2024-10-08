@@ -20,6 +20,11 @@ sudo mkdir -p /etc/fonts/conf.d/
 sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
 ```
 
+## Applications
+```shell
+sudo pacman -Syu alacritty firefox mpv
+```
+
 ---
 
 # Hyprland
