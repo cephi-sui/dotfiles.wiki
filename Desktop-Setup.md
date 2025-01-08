@@ -266,5 +266,57 @@ xdg-open <filename>
 # GNOME
 Minimum GNOME install:
 ```shell
-sudo pacman -Syu gdm baobab evince gnome-characters gnome-control-center gnome-disk-utility gnome-font-viewer gnome-keyring gnome-menus gnome-session gnome-settings-daemon gnome-shell gnome-shell-extensions gvfs gvfs-goa gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb loupe nautilus snapshot sushi tecla xdg-desktop-portal-gnome xdg-user-dirs-gtk gnome-tweaks gnome-browser-connector
+sudo pacman -Syu gdm baobab evince gnome-characters gnome-console gnome-control-center gnome-disk-utility gnome-font-viewer gnome-keyring gnome-menus gnome-session gnome-settings-daemon gnome-shell gnome-shell-extensions gvfs gvfs-goa gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb loupe nautilus snapshot sushi tecla xdg-desktop-portal-gnome xdg-user-dirs-gtk gnome-tweaks gnome-browser-connector dconf-editor
+```
+
+Remove X button on the top right.
+```shell
+gsettings set org.gnome.desktop.wm.preferences button-layout appmenu
+```
+
+Turn off system bell.
+```shell
+gsettings set org.gnome.Console audible-bell false
+```
+
+Set Window Focus on Hover
+```shell
+gsettings set org.gnome.desktop.wm.preferences focus-mode sloppy
+gsettings set org.gnome.desktop.wm.preferences auto-raise true
+```
+
+### WARNING TEST EVERY KEYBIND TO SEE IF IT IS ALREADY BOUND BEFORE BINDING
+
+Change keybinds.
+```shell
+gsettings set org.gnome.desktop.wm.keybindings close "['<Super>q']"
+gsettings set org.gnome.settings-daemon.plugins.media-keys home "['<Super>e']"
+gsettings set org.gnome.settings-daemon.plugins.media-keys control-center "['<Super>i']"
+
+gsettings set org.gnome.desktop.wm.keybindings toggle-maximized "['<Super>z']"
+
+gsettings set org.gnome.shell.keybindings show-screenshot-ui "['<Super><Shift>s']"
+gsettings set org.gnome.shell.keybindings screenshot "['Print']"
+gsettings set org.gnome.shell.keybindings screenshot-window "['<Super>Print']"
+
+gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ binding "<Super>Return"
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ command "kgx"
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name "Console"
+
+for i in {1..9}; do gsettings set org.gnome.shell.keybindings switch-to-application-$i "[]"; done
+for i in {1..10}; do gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-$i "['<Super>$(($i % 10))']"; done
+for i in {1..10}; do gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-$i "['<Super><Shift>$(($i % 10))']"; done
+
+gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-down "['<Super><Shift><Ctrl>Down']"
+gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-left "['<Super><Shift><Ctrl>Left']"
+gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-right "['<Super><Shift><Ctrl>Right']"
+gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-up "['<Super><Shift><Ctrl>Up']"
+```
+
+Extensions
+```shell
+gnome-extensions enable status-icons@gnome-shell-extensions.gcampax.github.com
+gnome-extensions enable drive-menu@gnome-shell-extensions.gcampax.github.com
+gnome-extensions enable launch-new-instance@gnome-shell-extensions.gcampax.github.com
 ```
