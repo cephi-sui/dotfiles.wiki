@@ -32,6 +32,7 @@ sudo pacman -Syu alacritty firefox mpv
 |     |     |
 | --- | --- |
 | Compositor | [Hyprland](https://wiki.archlinux.org/title/Hyprland) |
+| Cursor | [Bibata](https://aur.archlinux.org/packages/bibata-cursor-theme-bin) |
 | Display Manager | [SDDM](https://wiki.archlinux.org/title/SDDM) |
 | Policy Kit | [KDE](https://wiki.archlinux.org/title/Polkit) |
 | Status Bar | [Waybar](https://archlinux.org/packages/extra/x86_64/waybar/) |
