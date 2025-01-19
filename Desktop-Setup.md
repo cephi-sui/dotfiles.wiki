@@ -25,6 +25,10 @@ sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
 sudo pacman -Syu alacritty firefox mpv
 ```
 
+```shell
+sudo pacman -Syu nmap openbsd-netcat
+```
+
 ---
 
 # Hyprland
