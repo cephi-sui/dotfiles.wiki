@@ -5,11 +5,6 @@ PipeWire is a multimedia framework which supports all sound servers.
 sudo pacman -Syu pipewire pipewire-audio pipewire-alsa pipewire-jack pipewire-pulse wireplumber
 ```
 
-## Bluetooth
-```shell
-sudo pacman -Syu bluez bluez-utils && sudo systemctl enable --now bluetooth
-```
-
 ## Basic and Graphical Fonts
 ```shell
 sudo pacman -Syu gnu-free-fonts noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra nerd-fonts
