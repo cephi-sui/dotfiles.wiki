@@ -10,11 +10,6 @@ sudo pacman -Syu pipewire pipewire-audio pipewire-alsa pipewire-jack pipewire-pu
 sudo pacman -Syu gnu-free-fonts noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra nerd-fonts
 ```
 
-```shell
-sudo mkdir -p /etc/fonts/conf.d/
-sudo ln -s /usr/share/fontconfig/conf.avail/10-nerd-font-symbols.conf !$
-```
-
 ## Applications
 ```shell
 sudo pacman -Syu alacritty firefox mpv
