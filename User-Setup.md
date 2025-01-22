@@ -56,9 +56,3 @@ cd ~/.files/git
 git clone https://aur.archlinux.org/paru-bin.git && cd paru-bin
 makepkg -si
 ```
-
-### mkinitcpio Firmware
-Install firmware for mkinitcpio so it stops reporting warnings.
-```shell
-paru -S mkinitcpio-firmware
-```
