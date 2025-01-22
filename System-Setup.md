@@ -40,7 +40,7 @@ pacman -Syu reflector && systemctl enable reflector.timer
 
 ## Bluetooth
 ```shell
-pacman -Syu bluez bluez-utils && sudo systemctl enable --now bluetooth
+pacman -Syu bluez bluez-utils && systemctl enable --now bluetooth
 ```
 
 Edit `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
