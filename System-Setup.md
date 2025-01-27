@@ -38,16 +38,16 @@ Refresh pacman mirrors on a weekly basis.
 pacman -Syu reflector && systemctl enable reflector.timer
 ```
 
-## Bluetooth
-```shell
-pacman -Syu bluez bluez-utils && systemctl enable --now bluetooth
-```
-
 Edit `/etc/xdg/reflector/reflector.conf` to prefer faster, closer mirrors.
 | /etc/xdg/reflector/reflector.conf |
 |:----------------------------------|
 | `--country "United States"` |
 | `--sort rate`               |
+
+## Bluetooth
+```shell
+pacman -Syu bluez bluez-utils && systemctl enable --now bluetooth
+```
 
 ## CPU Frequency Control
 ```shell
