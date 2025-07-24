@@ -62,6 +62,11 @@ Pavucontrol (Audio Device Control)
 sudo pacman -Syu pavucontrol
 ```
 
+Bluetui (Bluetooth Device Control)
+```shell
+sudo pacman -Syu bluetui
+```
+
 ## Window Manager and Display Manager
 ```shell
 sudo pacman -Syu hyprland sddm wl-clipboard wtype && sudo systemctl enable sddm
