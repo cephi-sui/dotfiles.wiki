@@ -122,7 +122,6 @@ arch-chroot /mnt
 Edit `/etc/pacman.conf` with desired settings.
 | /etc/pacman.conf |
 |:-----------------|
-| `ParallelDownloads = 5` |
 | `[multilib]`<br>`Include = /etc/pacman.d/mirrorlist` |
 
 #### Time
