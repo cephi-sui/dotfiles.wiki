@@ -26,16 +26,6 @@ git config --global user.name <username>
 git config --global user.email <email>
 ```
 
-## User Configuration
-```shell
-sudo pacman -Syu stow
-git clone https://github.com/cephi-sui/dotfiles ~/.files
-cd !$
-mkdir ~/.config
-rm ~/.bashrc
-stow .
-```
-
 ## System/CLI Application Installation
 ```shell
 ./install.sh
