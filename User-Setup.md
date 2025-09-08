@@ -32,6 +32,7 @@ sudo pacman -Syu stow
 git clone https://github.com/cephi-sui/dotfiles ~/.files
 cd !$
 mkdir ~/.config
+rm ~/.bashrc
 stow .
 ```
 
