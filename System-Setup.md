@@ -92,6 +92,7 @@ This seems to fix a rare page fault issue when playing specific games.
 | `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet amdgpu.vm_update_mode=3"` |
 
 ```shell
+grub-mkconfig -o /boot/grub/grub.cfg
 reboot
 ```
 
@@ -109,6 +110,7 @@ For Wayland compositors, set the `modeset` kernel module parameter in GRUB.
 | `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia_drm.modeset=1"` |
 
 ```shell
+grub-mkconfig -o /boot/grub/grub.cfg
 reboot
 ```
 
