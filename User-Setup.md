@@ -38,9 +38,10 @@ stow .
 
 ## System/CLI Application Installation
 ```shell
-cd ~/.files/install
-./install_cli.sh
+./install.sh
 ```
+
+# THE SCRIPT TAKES OVER HERE
 
 ```shell
 sudo pacman -Syu pacman-contrib base-devel man-db man-pages texinfo wget curl unzip openssh btop htop nvtop speedtest-cli
