@@ -14,4 +14,4 @@
 
 ### 7. [System Maintenance](https://github.com/cephi-sui/dotfiles/wiki/System-Maintenance)
 
-### 8. [Application-Specific Setup](https://github.com/cephi-sui/dotfiles/wiki/Application-Specific-Setup)
+### 8. [Application-Specific Setup](https://github.com/cephi-sui/dotfiles/wiki/Application%E2%80%90Specific-Setup)
