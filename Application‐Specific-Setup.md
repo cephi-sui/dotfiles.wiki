@@ -1,6 +1,6 @@
 # Sunshine
 
-`/etc/pacman.conf`
+> `/etc/pacman.conf`
 ```
 [lizardbyte]
 SigLevel = Optional
