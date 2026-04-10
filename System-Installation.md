@@ -22,7 +22,7 @@ ping archlinux.org
 ## Update Keyring
 In case the ISO is out of date.
 ```shell
-pacman -Sy archlinux-keyring
+pacman -Sy --needed archlinux-keyring
 ```
 
 <!-- # Arch Linux System Installation -->
