@@ -86,7 +86,7 @@ mount --mkdir </dev/home_partition> /mnt/home
 
 ### Configure Swap File
 ```shell
-mkswap --size <swap_size_in_GiB>G --file /mnt/swapfile
+mkswap -U clear --size <swap_size_in_GiB>G --file /mnt/swapfile
 ```
 
 ```shell
