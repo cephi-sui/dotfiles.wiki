@@ -28,3 +28,17 @@ sudo firewall-cmd --add-port --permanent 47998/udp
 sudo firewall-cmd --add-port --permanent 47999/udp
 sudo firewall-cmd --add-port --permanent 48000/udp
 ```
+
+# EasyEffects
+
+```shell
+sudo pacman -Syu easyeffects lsp-plugins rnnoise
+```
+
+```shell
+paru -S libdeep_filter_ladspa-git
+```
+
+Disable output filtering
+
+Place [this preset](https://gist.github.com/jtrv/47542c8be6345951802eebcf9dc7da31) into `~/.local/share/easyeffects/input/` and then select the preset from the bottom left of the input menu.
