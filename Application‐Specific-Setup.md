@@ -32,7 +32,7 @@ sudo firewall-cmd --add-port --permanent 48000/udp
 # EasyEffects
 
 ```shell
-sudo pacman -Syu easyeffects lsp-plugins rnnoise
+sudo pacman -Syu easyeffects lsp-plugins liblsp-audio-jack-lib rnnoise
 ```
 
 ```shell
