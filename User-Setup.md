@@ -23,7 +23,9 @@ sudo pacman -Syu git
 EDITOR=vim git config --global --edit
 ```
 
-```conf
+| `~/.gitconfig` |
+|:-|
+|```conf
 [user]
     name = <username>
     email = <email>
@@ -31,7 +33,7 @@ EDITOR=vim git config --global --edit
     defaultBranch = main
 [pull]
     rebase = true
-```
+```|
 
 ## System/CLI Application Installation
 ```shell
