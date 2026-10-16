@@ -22,10 +22,7 @@ Before starting this section, log in as a non-root user.
 sudo pacman -Syu git
 EDITOR=vim git config --global --edit
 ```
-
-| `~/.gitconfig` |
-|:-|
-|```conf
+```conf
 [user]
     name = <username>
     email = <email>
@@ -33,7 +30,7 @@ EDITOR=vim git config --global --edit
     defaultBranch = main
 [pull]
     rebase = true
-```|
+```
 
 ## System/CLI Application Installation
 ```shell
