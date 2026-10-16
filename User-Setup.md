@@ -20,11 +20,16 @@ Before starting this section, log in as a non-root user.
 ## Git Configuration
 ```shell
 sudo pacman -Syu git
-git config --global init.defaultBranch main
-git config --global pull.rebase true
-git config --global user.name <username>
-git config --global user.email <email>
+EDITOR=vim git config --global --edit
 ```
+
+| `[user]` |
+| `    name = <username>` |
+| `    email = <email>` |
+| `[init]` |
+| `    defaultBranch = main` |
+| `[pull]` |
+| `    rebase = true` |
 
 ## System/CLI Application Installation
 ```shell
