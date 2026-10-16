@@ -23,6 +23,7 @@ sudo pacman -Syu git
 EDITOR=vim git config --global --edit
 ```
 
+||
 |:-|
 | `[user]` |
 | `    name = <username>` |
